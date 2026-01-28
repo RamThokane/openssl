@@ -31,9 +31,6 @@ openssl version
 
 ### Step 1: Open Terminal in Project Folder
 
-```bash
-cd "c:\Users\Ram Thokane\OneDrive\Desktop\SEM\SEM6(ram)\NIS Lab\opensslapp"
-```
 
 ### Step 2: Install Dependencies
 
