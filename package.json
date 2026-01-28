@@ -1,0 +1,12 @@
+{
+  "name": "openssl-web-app",
+  "version": "1.0.0",
+  "description": "Educational OpenSSL Web Application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

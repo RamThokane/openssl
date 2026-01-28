@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenSSL Web Application - Cryptography Lab</title>
+</head>
+<body>
+    <h1>OpenSSL Web Application</h1>
+    <p>Educational Cryptography Lab Tool</p>
+    <hr>
+
+    <!-- ============================================= -->
+    <!-- 1. SYMMETRIC KEY ENCRYPTION (AES-256-CBC) -->
+    <!-- ============================================= -->
+    <div>
+        <h2>1. Symmetric Key Encryption (AES-256-CBC)</h2>
+        <p>Encrypt and decrypt text using password-based AES-256 encryption.</p>
+        
+        <div>
+            <h3>Encrypt</h3>
+            <label>Plaintext:</label><br>
+            <textarea id="aesPlaintext" rows="4" cols="60" placeholder="Enter text to encrypt"></textarea><br><br>
+            <label>Password:</label><br>
+            <input type="password" id="aesPassword" size="40" placeholder="Enter encryption password"><br><br>
+            <button onclick="aesEncrypt()">Encrypt</button>
+        </div>
+        
+        <br>
+        
+        <div>
+            <h3>Decrypt</h3>
+            <label>Encrypted Text (Base64):</label><br>
+            <textarea id="aesEncrypted" rows="4" cols="60" placeholder="Paste encrypted text here"></textarea><br><br>
+            <label>Password:</label><br>
+            <input type="password" id="aesDecryptPassword" size="40" placeholder="Enter decryption password"><br><br>
+            <button onclick="aesDecrypt()">Decrypt</button>
+        </div>
+        
+        <br>
+        <label>Result:</label><br>
+        <textarea id="aesResult" rows="4" cols="60" readonly></textarea>
+    </div>
+    
+    <hr>
+
+    <!-- ============================================= -->
+    <!-- 2. RSA KEY PAIR GENERATION -->
+    <!-- ============================================= -->
+    <div>
+        <h2>2. RSA Key Pair Generation</h2>
+        <p>Generate RSA 2048-bit public and private key pair.</p>
+        
+        <button onclick="generateKeys()">Generate RSA Key Pair</button>
+        <button onclick="downloadPrivateKey()">Download Private Key</button>
+        <button onclick="downloadPublicKey()">Download Public Key</button>
+        
+        <br><br>
+        <label>Private Key:</label><br>
+        <textarea id="privateKey" rows="10" cols="60" readonly></textarea>
+        
+        <br><br>
+        <label>Public Key:</label><br>
+        <textarea id="publicKey" rows="8" cols="60" readonly></textarea>
+    </div>
+    
+    <hr>
+
+    <!-- ============================================= -->
+    <!-- 3. PUBLIC KEY ENCRYPTION (RSA) -->
+    <!-- ============================================= -->
+    <div>
+        <h2>3. Public Key Encryption (RSA)</h2>
+        <p>Encrypt with public key, decrypt with private key.</p>
+        <p><strong>Note:</strong> Generate RSA keys first (Section 2). RSA can only encrypt small amounts of text.</p>
+        
+        <div>
+            <h3>Encrypt with Public Key</h3>
+            <label>Plaintext (max ~200 characters):</label><br>
+            <textarea id="rsaPlaintext" rows="3" cols="60" placeholder="Enter text to encrypt"></textarea><br><br>
+            <button onclick="rsaEncrypt()">Encrypt with Public Key</button>
+        </div>
+        
+        <br>
+        
+        <div>
+            <h3>Decrypt with Private Key</h3>
+            <label>Encrypted Text (Base64):</label><br>
+            <textarea id="rsaEncrypted" rows="4" cols="60" placeholder="Paste encrypted text here"></textarea><br><br>
+            <button onclick="rsaDecrypt()">Decrypt with Private Key</button>
+        </div>
+        
+        <br>
+        <label>Result:</label><br>
+        <textarea id="rsaResult" rows="4" cols="60" readonly></textarea>
+    </div>
+    
+    <hr>
+
+    <!-- ============================================= -->
+    <!-- 4. HASH FUNCTIONS -->
+    <!-- ============================================= -->
+    <div>
+        <h2>4. Hash Functions</h2>
+        <p>Generate message digest using SHA-256 or SHA-512.</p>
+        
+        <label>Text to Hash:</label><br>
+        <textarea id="hashInput" rows="4" cols="60" placeholder="Enter text to hash"></textarea><br><br>
+        
+        <label>Algorithm:</label>
+        <select id="hashAlgorithm">
+            <option value="sha256">SHA-256</option>
+            <option value="sha512">SHA-512</option>
+        </select>
+        <button onclick="generateHash()">Generate Hash</button>
+        
+        <br><br>
+        <label>Hash Result:</label><br>
+        <textarea id="hashResult" rows="4" cols="60" readonly></textarea>
+    </div>
+    
+    <hr>
+
+    <!-- ============================================= -->
+    <!-- 5. CERTIFICATE CREATION -->
+    <!-- ============================================= -->
+    <div>
+        <h2>5. Certificate Creation</h2>
+        <p>Generate a self-signed X.509 certificate.</p>
+        
+        <label>Country Code (2 letters):</label><br>
+        <input type="text" id="certCountry" size="5" maxlength="2" placeholder="IN"><br><br>
+        
+        <label>State/Province:</label><br>
+        <input type="text" id="certState" size="40" placeholder="Maharashtra"><br><br>
+        
+        <label>Organization:</label><br>
+        <input type="text" id="certOrg" size="40" placeholder="My University"><br><br>
+        
+        <label>Common Name (e.g., your name or domain):</label><br>
+        <input type="text" id="certCN" size="40" placeholder="localhost"><br><br>
+        
+        <button onclick="createCertificate()">Create Certificate</button>
+        <button onclick="downloadCertificate()">Download Certificate</button>
+        
+        <br><br>
+        <label>Certificate:</label><br>
+        <textarea id="certificate" rows="10" cols="60" readonly></textarea>
+        
+        <br><br>
+        <label>Certificate Details:</label><br>
+        <textarea id="certDetails" rows="15" cols="60" readonly></textarea>
+    </div>
+    
+    <hr>
+
+    <!-- ============================================= -->
+    <!-- 6. DIGITAL SIGNATURES -->
+    <!-- ============================================= -->
+    <div>
+        <h2>6. Digital Signatures</h2>
+        <p>Sign a message with private key and verify with public key.</p>
+        <p><strong>Note:</strong> Generate RSA keys first (Section 2).</p>
+        
+        <div>
+            <h3>Sign Message</h3>
+            <label>Message to Sign:</label><br>
+            <textarea id="signMessage" rows="4" cols="60" placeholder="Enter message to sign"></textarea><br><br>
+            <button onclick="signMessage()">Sign Message</button>
+        </div>
+        
+        <br>
+        <label>Signature (Base64):</label><br>
+        <textarea id="signature" rows="4" cols="60" readonly></textarea>
+        
+        <br><br>
+        
+        <div>
+            <h3>Verify Signature</h3>
+            <label>Original Message:</label><br>
+            <textarea id="verifyMessage" rows="4" cols="60" placeholder="Enter original message"></textarea><br><br>
+            <label>Signature (Base64):</label><br>
+            <textarea id="verifySignature" rows="4" cols="60" placeholder="Paste signature here"></textarea><br><br>
+            <button onclick="verifySignature()">Verify Signature</button>
+        </div>
+        
+        <br>
+        <label>Verification Result:</label><br>
+        <textarea id="verifyResult" rows="3" cols="60" readonly></textarea>
+    </div>
+    
+    <hr>
+    
+    <div>
+        <h2>Status Messages</h2>
+        <textarea id="statusArea" rows="5" cols="60" readonly></textarea>
+    </div>
+    
+    <hr>
+    <p>OpenSSL Web Application - For Educational Purposes Only</p>
+
+    <script src="script.js"></script>
+</body>
+</html>
